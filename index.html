@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smash Lab</title>
+<meta name="description" content="Drop eggs and crash balls to discover impulse and momentum. Dynamics, Chapter 4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=STIX+Two+Text:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--soft:#50607f;--red:#d90f0f;--blue:#1717c9;--page:#e9f0fa;--grid:#d5e3f5;--line:#a9bbd6;--peach:#fde6d3;--good:#0a6b35;--goodbg:#dff5e7;--badbg:#fde3e3;--bad:#a80d0d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:18px/1.45 "Atkinson Hyperlegible",Verdana,sans-serif}
+header{padding:10px 16px 6px;max-width:1160px;margin:auto}
+h1{font-size:1.12rem;line-height:1.2;margin:0;color:var(--blue)}
+nav{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:2px solid var(--blue)}
+nav div{display:grid;grid-template-columns:repeat(2,1fr);max-width:1160px;margin:auto}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+nav button{min-height:52px;border:0;background:none;font-weight:700;padding:0 2px;border-radius:8px 8px 0 0}
+nav button[aria-selected=true]{background:var(--blue);color:#fff}
+:focus-visible{outline:3px solid #f08a00;outline-offset:2px}
+main{max-width:1160px;margin:auto;display:grid}
+.fig{background:#fff;border-bottom:1px solid var(--line);position:relative}
+.fig svg{display:block;width:100%;height:auto;max-height:52vh;user-select:none;-webkit-user-select:none}
+.panel{padding:14px 16px 40px;min-width:0}
+.panel h2{font-size:1.25rem;line-height:1.3;margin:0 0 10px}
+.panel p{margin:0 0 10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.btn{flex:1 1 0;min-height:52px;min-width:52px;border:2px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px}
+.seg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.m,i{font-family:"STIX Two Text",Cambria,Georgia,serif}
+.m{font-size:1.18em}
+sub{font-size:.7em;line-height:0}
+.sign{background:var(--peach);padding:10px 12px;margin:14px 0;border-radius:4px}
+.fb{padding:12px;border-radius:4px;margin:0 0 12px}
+.fb:empty{display:none}
+.fb.good{background:var(--goodbg);color:var(--good)}.fb.bad{background:var(--badbg);color:var(--bad)}.fb.info{background:var(--peach)}
+.fb div+div{margin-top:6px}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.btn.go{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700;flex:1 1 100%;min-height:58px;font-size:1.1rem}
+footer{max-width:1160px;margin:auto;padding:0 16px 28px;color:var(--soft);font-size:1rem}
+svg text{font-family:"STIX Two Text",Cambria,Georgia,serif;font-size:21px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+@media(min-width:860px){
+ header{padding:22px 24px 14px}h1{font-size:1.9rem}
+ main{grid-template-columns:minmax(0,1.25fr) minmax(360px,1fr);gap:28px;padding:24px;align-items:start}
+ .fig{border:1px solid var(--line);position:sticky;top:78px}.fig svg{max-height:calc(100vh - 110px)}
+ .panel{padding:0}
+}
+@media(max-height:480px) and (orientation:landscape) and (max-width:859px){
+ main{grid-template-columns:1fr 1fr}.fig{position:sticky;top:54px;align-self:start}.fig svg{max-height:calc(100vh - 56px)}nav button{min-height:46px}
+}
+.r{color:var(--red)}.b{color:var(--blue)}
+svg .it{font-style:italic}svg .tr{fill:var(--red)}svg .tb{fill:var(--blue)}
+.seg{margin-bottom:10px}
+.wide{width:100%;margin-bottom:12px}
+[hidden]{display:none!important}
+.fig{line-height:0}#touch{position:absolute;inset:0;touch-action:none;cursor:grab}
+.seg button{font-weight:700}.seg small{display:block;font-weight:400;font-size:.9rem;line-height:1.2}
+.lead{font-size:1.15rem}
+svg .sm{font-size:16px;font-family:"Atkinson Hyperlegible",Verdana,sans-serif}svg text.wh{fill:#fff;stroke:none}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 12px;padding:0;list-style:none}.key span{display:inline-block;width:15px;height:15px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.find{list-style:none;margin:0 0 14px;padding:0}.find li{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 12px 10px 48px;margin-bottom:8px;position:relative;min-height:52px}
+.find li:before{content:"?";position:absolute;left:11px;top:10px;width:27px;height:27px;line-height:27px;border-radius:50%;text-align:center;font-weight:700;background:var(--line);color:#fff}
+.find .yes{border-color:var(--good);background:var(--goodbg)}.find .yes:before{content:"★";background:var(--good)}
+.find b{display:block}.find .new{outline:4px solid #f7b500}
+.toast{position:sticky;top:56px;z-index:4}
+</style>
+</head>
+<body>
+<header><h1>Smash Lab</h1></header>
+<nav><div role="tablist" aria-label="Activities">
+<button role="tab" data-t="egg">Egg drop</button><button role="tab" data-t="crash">Ball crash</button>
+</div></nav>
+<main><div class="fig" id="fig"></div><section class="panel" id="panel"></section></main>
+<footer>Dynamics by SaraLKY. Chapter 4: impulse and momentum.</footer>
+<script>
+const KEY='smashLab';
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PI=Math.PI,lim=(x,a,b)=>Math.min(b,Math.max(a,x)),sm=x=>x*x*(3-2*x);
+const m=s=>`<span class="m">${s}</span>`,PEN='stroke="#14213d" stroke-width="2"';
+const txt=(x,y,t,c='',a='middle')=>`<text x="${x}" y="${y}" class="${c}" text-anchor="${a}" dominant-baseline="central">${t}</text>`;
+const VW=400;let VH=290,label='';
+$('#fig').innerHTML='<div id="art"></div><div id="touch"></div>';
+const show=b=>$('#art').innerHTML=`<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${label}">${b}${fx()}</svg>`;
+// finger or mouse position in drawing units
+const where=e=>{const s=$('#art svg'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());return[p.x,p.y]};
+let down=()=>false,move=()=>{},up=()=>{},held=false;
+$('#touch').addEventListener('pointerdown',e=>{held=down(...where(e))!==false;if(held)$('#touch').setPointerCapture(e.pointerId)});
+$('#touch').addEventListener('pointermove',e=>{if(held)move(...where(e))});
+['pointerup','pointercancel'].forEach(t=>$('#touch').addEventListener(t,()=>{if(held){held=false;up()}}));
+let tick=()=>{},tab='';
+let last=0;const frame=t=>{const dt=Math.min(.033,(t-(last||t))/1000);last=t;if(party>0)party-=dt;tick(dt);requestAnimationFrame(frame)};
+
+// ---------- discoveries ----------
+let party=0,found={};
+try{found=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const fx=()=>{if(party<=0)return '';let s='';const k=1-party/2;for(let i=0;i<34;i++){const x=(i*73)%400,y=((i*47)%150)+k*240-90;s+=`<rect x="${x}" y="${y}" width="8" height="8" rx="1" fill="${['#e23b3b','#f7b500','#1717c9','#1c8a4b','#d14fb0'][i%5]}" transform="rotate(${i*40+k*400} ${x} ${y})"/>`}return s};
+const list=(L,id='')=>{const n=L.filter(x=>found[x[0]]).length;$('#count').textContent=n===L.length?'You found them all!':`${n} of ${L.length} found`;$('#find').innerHTML=L.map(([k,d,g])=>found[k]?`<li class="yes ${k===id?'new':''}"><b>${d}</b>${g}</li>`:`<li>${d}</li>`).join('')};
+function hit(L,k){if(found[k])return;found[k]=1;try{localStorage.setItem(KEY,JSON.stringify(found))}catch(e){}party=2;list(L,k);const f=$('#fb'),g=L.find(x=>x[0]===k);f.className='fb good toast';f.innerHTML=`<b>★ Discovery!</b> ${g[2]}`;clearTimeout(hit.t);hit.t=setTimeout(()=>{f.className='fb';f.innerHTML=''},9000)}
+const FIND='<div class="fb" id="fb" role="status"></div><h2>Things to discover</h2><p id="count"></p><ul class="find" id="find"></ul><button class="btn wide" id="wipe">Hide the discoveries again</button>';
+const wipe=L=>$('#wipe').onclick=()=>{L.forEach(x=>delete found[x[0]]);try{localStorage.setItem(KEY,JSON.stringify(found))}catch(e){}list(L)};
+const press=(id,on)=>$(id).setAttribute('aria-pressed',!!on);
+
+// ---------- egg drop ----------
+const LAND={
+ concrete:{n:'Concrete',w:14,e:0,d:2,c:'#8f9bb0'},sand:{n:'Sand',w:40,e:0,d:12,c:'#e6c37a'},pillow:{n:'Pillow',w:112,e:0,d:34,c:'#b9a4f0'},tramp:{n:'Trampoline',w:100,e:.8,d:34,c:'#2f55e0'}};
+const EGG=[
+ ['break','Break an egg.','The stop was sudden. A short time makes a huge force.'],
+ ['save','Drop an egg from the very top and save it.','A soft landing takes longer to stop the egg. Longer time, smaller force.'],
+ ['area','Drop from the same height on concrete and on the pillow. Compare the two shapes.','Tall and thin, or low and wide. Both shapes have the same area. That area is the impulse. It equals the change in momentum.'],
+ ['bounce','Make the egg bounce.','A bounce stops the egg and throws it back. The momentum changes more. That needs a bigger impulse.']];
+let land='concrete',egg,curves={};
+const TOP=52,FL=246,EX=112;
+const freshEgg=y=>egg={y:y||TOP+70,v:0,s:'hold',k:0,v0:0,broke:false,t:0};
+const PK=()=>1820*egg.v0*(1+LAND[land].e)/LAND[land].w,LINE=38;
+function eggArt(x,y,sq,o){
+ if(o.broke)return `<path d="M${x-52} ${y+17}q10 -16 28 -11q16 -14 34 -2q26 -6 40 12Z" fill="#fff" ${PEN}/><ellipse cx="${x}" cy="${y+8}" rx="17" ry="10" fill="#f7b500" ${PEN}/><path d="M${x-46} ${y+12}l5 -22 8 8 7 -11 8 14M${x+22} ${y+10}l6 -15 9 8 8 -9 4 20" fill="#fbeedd" ${PEN}/>`;
+ const f=o.scared?`<circle cx="${x-7}" cy="${y-3}" r="4.5" fill="#fff" ${PEN}/><circle cx="${x+7}" cy="${y-3}" r="4.5" fill="#fff" ${PEN}/><circle cx="${x-7}" cy="${y-2}" r="1.6"/><circle cx="${x+7}" cy="${y-2}" r="1.6"/><ellipse cx="${x}" cy="${y+10}" rx="4" ry="5" fill="#14213d"/>`:`<circle cx="${x-7}" cy="${y-2}" r="2.4"/><circle cx="${x+7}" cy="${y-2}" r="2.4"/><path d="M${x-6} ${y+6}q6 7 12 0" fill="none" stroke="#14213d" stroke-width="2.4"/>`;
+ return `<g transform="translate(${x} ${y}) scale(${1+sq*.5} ${1-sq*.5}) translate(${-x} ${-y})"><path d="M${x} ${y-28}C${x+17} ${y-28} ${x+22} ${y-2} ${x+20} ${y+5}A20 17 0 0 1 ${x-20} ${y+5}C${x-22} ${y-2} ${x-17} ${y-28} ${x} ${y-28}Z" fill="#fbeedd" ${PEN}/>${f}</g>`}
+function surface(dip){
+ const y=FL+18,c=LAND[land].c,x0=EX-82,x1=EX+82;
+ if(land==='concrete')return `<rect x="${x0}" y="${y}" width="164" height="40" fill="${c}" ${PEN}/><path d="M${x0+20} ${y+12}h22M${x0+70} ${y+24}h30M${x0+120} ${y+10}h18" stroke="#6d7a92" stroke-width="3"/>`;
+ if(land==='sand')return `<path d="M${x0} ${y+40}V${y}H${EX-34}Q${EX} ${y+dip*2} ${EX+34} ${y}H${x1}V${y+40}Z" fill="${c}" ${PEN}/>`;
+ if(land==='pillow')return `<path d="M${x0+6} ${y+40}Q${x0-12} ${y+18} ${x0+8} ${y}Q${EX-40} ${y-7} ${EX} ${y+dip*1.05}Q${EX+40} ${y-7} ${x1-8} ${y}Q${x1+12} ${y+18} ${x1-6} ${y+40}Z" fill="${c}" ${PEN}/>`;
+ return `<path d="M${x0+8} ${y+42}V${y}M${x1-8} ${y+42}V${y}" stroke="#14213d" stroke-width="6"/><path d="M${x0} ${y}Q${EX} ${y+dip*2} ${x1} ${y}" fill="none" stroke="${c}" stroke-width="7"/>`}
+function graph(){
+ const x0=234,y0=236,sh=(w,p,upto=1)=>{let d=`M${x0+8} ${y0}`;for(let i=0;i<=30*upto;i++)d+=`L${x0+8+w*i/30} ${y0-p*Math.sin(PI*i/30)}`;return d+`L${x0+8+w*upto} ${y0}Z`};
+ let s=`<rect x="${x0-14}" y="66" width="172" height="196" rx="10" fill="#fff" ${PEN}/>`;
+ Object.entries(curves).forEach(([k,q])=>s+=`<path d="${sh(LAND[k].w,q.p)}" fill="${LAND[k].c}" opacity="${k===land&&egg.s!=='hold'?1:.55}" ${PEN}/>`);
+ if(egg.s==='hit')s+=`<path d="${sh(LAND[land].w,PK(),egg.k)}" fill="${LAND[land].c}" ${PEN}/>`;
+ return s+`<path d="M${x0} 82V${y0}H${x0+150}" fill="none" stroke="#14213d" stroke-width="3"/><path d="M${x0} ${y0-LINE}H${x0+150}" stroke="#d90f0f" stroke-width="2.5" stroke-dasharray="6 5"/>`+txt(x0+148,y0-LINE-10,'egg breaks','sm','end')+txt(x0+6,80,'force','sm','start')+txt(x0+148,y0+14,'time','sm','end')}
+function eggDraw(){
+ const L=LAND[land],dip=egg.s==='hit'?L.d*Math.sin(PI*Math.min(egg.k,L.e?1:.5)):egg.s==='rest'?L.e?0:L.d*(land==='concrete'?0:.8):0,y=egg.s==='hit'||egg.s==='rest'?FL+dip-2:egg.y;
+ show(`<rect width="400" height="310" fill="#fdeccb"/><path d="M0 ${FL+56}H400V310H0Z" fill="#e2b98a"/><path d="M${EX-96} ${TOP}V${FL}" stroke="#14213d" stroke-width="2" stroke-dasharray="3 6"/>`+txt(EX,20,egg.s==='hold'?'drag me up, then let go':'','sm')+surface(dip)+
+ eggArt(EX,y,egg.s==='hit'?.35*Math.sin(PI*egg.k)*(land==='concrete'?.4:.7):0,{broke:egg.broke&&egg.s==='rest',scared:egg.s==='fall'||egg.s==='hit'})+(egg.s==='hold'?`<path d="M${EX+34} ${egg.y-14}v28M${EX+28} ${egg.y-8}l6 -7 6 7M${EX+28} ${egg.y+8}l6 7 6 -7" fill="none" stroke="#14213d" stroke-width="2.5"/>`:'')+graph())}
+function eggTick(dt){
+ const L=LAND[land];
+ if(egg.s==='fall'){egg.v+=900*dt;egg.y+=egg.v*dt;if(egg.y>=FL){egg.y=FL;if(egg.again){egg.s='rest';egg.t=0}else{egg.s='hit';egg.k=0}}}
+ else if(egg.s==='hit'){egg.k+=dt/(.16+L.w*.0075);if(PK()*Math.sin(PI*Math.min(egg.k,.5))>LINE)egg.broke=true;
+  if(egg.k>=1){curves[land]={p:PK(),v:egg.v0};
+   if(egg.broke){egg.s='rest';hit(EGG,'break')}else if(L.e){hit(EGG,'bounce');egg.s='up';egg.v=-Math.sqrt(1800*(FL-TOP))*egg.v0*.8}else egg.s='rest';
+   if(!egg.broke&&egg.v0>.96)hit(EGG,'save');
+   const a=curves.concrete,b=curves.pillow;if(a&&b&&Math.abs(a.v-b.v)<.06)hit(EGG,'area');egg.t=0}}
+ else if(egg.s==='up'){egg.v+=900*dt;egg.y+=egg.v*dt;if(egg.v>0){egg.s='fall';egg.again=true}}
+ else if(egg.s==='rest'){egg.t+=dt;if(egg.t>1.7)freshEgg(egg.from)}
+ eggDraw()}
+function eggTab(){
+ VH=310;label='An egg above a landing surface, with a force and time graph';curves={};freshEgg();
+ $('#panel').innerHTML=`<p class="lead"><b>Drag the egg up and let go.</b> The graph shows the force on the egg while it stops.</p><div class="seg" id="ld">${Object.entries(LAND).map(([k,l])=>`<button data-k="${k}" style="min-width:44%">${l.n}</button>`).join('')}</div>${FIND}`;
+ const ui=()=>$$('#ld button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===land));
+ $$('#ld button').forEach(b=>b.onclick=()=>{land=b.dataset.k;ui();freshEgg(egg.from||egg.y)});ui();
+ down=(x,y)=>{if(x>215)return false;if(egg.s!=='hold')freshEgg(egg.from);egg.y=lim(y,TOP,FL-14);return true};
+ move=(x,y)=>egg.y=lim(y,TOP,FL-14);
+ up=()=>{egg.from=egg.y;egg.v0=Math.sqrt((FL-egg.y)/(FL-TOP));if(egg.y<TOP+8){egg.y=TOP;egg.v0=1}egg.s='fall';egg.v=0};
+ tick=eggTick;list(EGG);wipe(EGG)}
+
+// ---------- crash ----------
+const BALL={ping:{n:'Ping-pong',m:1,r:13,c:'#ff9d3c'},foot:{n:'Football',m:3,r:21,c:'#fff'},bowl:{n:'Bowling',m:9,r:29,c:'#3b3f8f'}};
+const KIND={clay:{n:'Sticky',e:0},rub:{n:'Bouncy',e:.5},sup:{n:'Super bouncy',e:1}};
+const CR=[
+ ['swap','Make A stop and hand all its motion to B.','Equal masses and a super bouncy hit. All the momentum moved from A to B.'],
+ ['stick','Make the balls roll away as one.',`Sticky crash, ${m('<i>e</i> = 0')}. They share one velocity. The total momentum is still the same.`],
+ ['back','Make A bounce back the way it came.','A light ball cannot push a heavy one far. The momentum of A turns round.'],
+ ['zero','Make both balls stop completely.','Equal and opposite momentum adds up to nothing. After a sticky crash, nothing is left to move them.'],
+ ['fast','Make B shoot off faster than A came in.','The heavy ball hardly slows down. The light one flies. The total momentum is still the same.']];
+let S={a:'foot',b:'foot',k:'sup',come:false},R;
+const FY=196,AX=112,BX=262;
+const again=()=>R={s:'hold',xa:AX,xb:S.come?BX+70:BX,va:0,vb:0,t:0,rot:0,rob:0};
+function ball(k,x,rot,l,wow){const q=BALL[k],y=FY-q.r;
+ const deco=k==='foot'?`<path d="M0 -9L9 -3L5 8H-5L-9 -3Z" fill="#14213d"/><path d="M0 -9V-21M9 -3L20 -8M5 8L12 17M-5 8L-12 17M-9 -3L-20 -8" ${PEN}/>`:k==='bowl'?'<circle cx="6" cy="-15" r="3"/><circle cx="14" cy="-9" r="3"/><circle cx="5" cy="-6" r="3"/>':'<path d="M-9 -6Q0 -12 9 -6" fill="none" stroke="#fff" stroke-width="3"/>';
+ return `<g transform="translate(${x} ${y}) rotate(${rot*57.3/q.r})"><circle r="${q.r}" fill="${q.c}" ${PEN}/>${deco}</g>`+txt(x,FY+16,l,'sm')}
+const arrow=(x,y,w,c)=>Math.abs(w)<3?'':`<path d="M${x} ${y}h${w-Math.sign(w)*Math.min(10,Math.abs(w))}" stroke="${c}" stroke-width="16"/><path d="M${x+w} ${y}l${-Math.sign(w)*13} -13v26Z" fill="${c}"/>`;
+const CA='#2f55e0',CB='#e23b3b';
+// momentum arrows, joined end to end. The dark arrow is the total
+function ribbon(){
+ const a=BALL[S.a].m*R.va,b=BALL[S.b].m*R.vb,z=S.come?200:130,mx=R.big||1,u=(S.come?165:270)/mx;let s=`<rect x="8" y="222" width="384" height="84" rx="10" fill="#fff" ${PEN}/>`+txt(18,237,'momentum','sm','start');
+ if(R.s==='hold')return s+txt(200,270,R.xa<AX-6?'let go!':'pull ball A back, then let go','sm');
+ const op=a*b<0;return s+`<path d="M${z} 246V302" stroke="#a9bbd6" stroke-width="2"/>`+arrow(z,258,a*u,CA)+(Math.abs(a*u)>34?txt(z+a*u/2,258,'A','sm wh'):'')+arrow(z+a*u,op?274:258,b*u,CB)+(Math.abs(b*u)>34?txt(z+a*u+b*u/2,op?274:258,'B','sm wh'):'')+arrow(z,op?293:288,(a+b)*u,'#14213d')+(Math.abs(a+b)*u>60?txt(z+(a+b)*u/2-3,op?293:288,'total','sm wh'):'')+(Math.abs(a+b)*u<3?`<circle cx="${z}" cy="290" r="6" fill="#14213d"/>`:'')}
+function crashDraw(){
+ const qa=BALL[S.a],pull=R.s==='hold'&&R.xa<AX-2;
+ let s=`<rect width="400" height="312" fill="#d9f0e3"/><path d="M0 ${FY}H400V312H0Z" fill="#8fcaa6"/><path d="M0 ${FY}H400" stroke="#14213d" stroke-width="4"/>`;
+ if(R.s==='hold')s+=`<path d="M${AX+8} ${FY}V${FY-62}" stroke="#8a5a2b" stroke-width="8" stroke-linecap="round"/><path d="M${AX+8} ${FY-56}L${R.xa-qa.r+2} ${FY-qa.r}L${AX+8} ${FY-10}" fill="none" stroke="#d14fb0" stroke-width="4"/>`+(pull?'':`<path d="M${AX-qa.r-8} ${FY-qa.r}h-34M${AX-qa.r-36} ${FY-qa.r-8}l-9 8 9 8" fill="none" stroke="#14213d" stroke-width="4"/>`);
+ if(S.k==='clay')s+=`<ellipse cx="${R.xb-BALL[S.b].r+1}" cy="${FY-Math.min(qa.r,BALL[S.b].r)}" rx="6" ry="11" fill="#6cc04a" ${PEN}/>`;
+ s+=ball(S.a,R.xa,R.rot,'A')+ball(S.b,R.xb,R.rob,'B');
+ const lines=(x,r,v,k)=>Math.abs(v)>60?`<path d="M${x-Math.sign(v)*(r+8)} ${FY-r}h${-v*.12}M${x-Math.sign(v)*(r+6)} ${FY-r*1.6}h${-v*.08}" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`:'';
+ s+=lines(R.xa,qa.r,R.va)+lines(R.xb,BALL[S.b].r,R.vb);
+ if(R.pow>0){const x=R.px,y=FY-24;s+=`<path d="M${x} ${y-34}l8 18 20 -8 -10 18 18 10 -21 4 2 21 -17 -14 -17 14 2 -21 -21 -4 18 -10 -10 -18 20 8Z" fill="#f7b500" ${PEN}/>`}
+ show(s+ribbon())}
+function crashTick(dt){
+ const A=BALL[S.a],B=BALL[S.b];
+ if(R.s==='run'){R.t+=dt;R.xa+=R.va*dt;R.xb+=R.vb*dt;R.rot+=R.va*dt;R.rob+=R.vb*dt;R.pow-=dt;
+  // the balls touch where their round edges meet
+  const near=2*Math.sqrt(A.r*B.r);
+  if(!R.hit&&R.xb-R.xa<=near){R.xb=R.xa+near;R.hit=R.t;const e=KIND[S.k].e,p=A.m*R.va+B.m*R.vb,g=e*(R.va-R.vb),v0=R.va,b0=R.vb;R.va=(p-B.m*g)/(A.m+B.m);R.vb=R.va+g;R.pow=.28;R.px=R.xa+A.r;
+   const z=x=>Math.abs(x)<v0*.03;R.win=z(R.va)&&z(R.vb)?'zero':!b0&&z(R.va)?'swap':e===0?'stick':R.va<-v0*.03&&!b0?'back':!b0&&R.vb>v0*1.1?'fast':'';if(z(R.va))R.va=0;if(z(R.vb))R.vb=0}
+  if(R.hit&&R.win&&R.t-R.hit>.45){hit(CR,R.win);R.win=''}
+  const gone=R.hit&&R.t-R.hit>2.3||R.t>7;if(gone)again()}
+ crashDraw()}
+function crashTab(){
+ VH=312;label='Two balls on a floor with momentum arrows';again();
+ const row=(k,l)=>`<p style="margin:10px 0 6px"><b>${l}</b></p><div class="seg" data-g="${k}">${Object.entries(BALL).map(([i,q])=>`<button data-v="${i}">${q.n}</button>`).join('')}</div>`;
+ $('#panel').innerHTML=`<p class="lead"><b>Pull ball A back and let go.</b> The arrows show momentum. Watch the dark one. It is the total.</p>${row('a','Ball A')}${row('b','Ball B')}<p style="margin:10px 0 6px"><b>The hit</b></p><div class="seg" data-g="k">${Object.entries(KIND).map(([i,q])=>`<button data-v="${i}">${q.n}</button>`).join('')}</div><div class="seg"><button id="cm">B rolls towards A</button></div>${FIND}`;
+ const ui=()=>{$$('[data-g] button').forEach(b=>b.setAttribute('aria-pressed',S[b.parentNode.dataset.g]===b.dataset.v));press('#cm',S.come)};
+ $$('[data-g] button').forEach(b=>b.onclick=()=>{S[b.parentNode.dataset.g]=b.dataset.v;ui();again()});$('#cm').onclick=()=>{S.come=!S.come;ui();again()};ui();
+ down=(x,y)=>{if(y>FY+24)return false;if(R.s!=='hold')again();R.gx=x-R.xa;return Math.abs(R.gx)<70};
+ move=x=>R.xa=lim(x-R.gx,BALL[S.a].r+4,AX);
+ up=()=>{const p=(AX-R.xa)/(AX-BALL[S.a].r-4);if(p<.12)return again();R.s='run';R.va=90+150*p;R.vb=S.come?-R.va:0;const a=BALL[S.a].m*R.va,b=BALL[S.b].m*Math.abs(R.vb);
+  R.big=S.come?Math.max(a,b)*1.02:a*2;R.t=0};
+ tick=crashTick;list(CR);wipe(CR)}
+const TABS={egg:eggTab,crash:crashTab};
+function start(t){tab=t;party=0;clearTimeout(hit.t);$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));TABS[t]();scrollTo(0,0);try{history.replaceState(null,'','#'+t)}catch(e){}}
+$$('nav button').forEach(b=>b.onclick=()=>start(b.dataset.t));
+start(location.hash==='#crash'?'crash':'egg');requestAnimationFrame(frame);
+</script>
+</body>
+</html>
